@@ -15,7 +15,6 @@ import (
 )
 
 func RunHTTPGateway(grpcAddress string, httpPort int) {
-	context.Background()
 	mux := runtime.NewServeMux()
 	dialOptions := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
 

@@ -12,7 +12,6 @@ import (
 )
 
 func main() {
-	// Load configuration
 	cfg := loadConfiguration()
 	db := initPostgres(cfg)
 	initRedis(cfg)
