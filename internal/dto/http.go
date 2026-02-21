@@ -1,5 +1,7 @@
 package dto
 
-type CreateTaskHTTP struct {
-	Name string `json:"name"`
+type task struct {
+	title       string
+	description string
+	status      string
 }

@@ -22,3 +22,6 @@ redis:
 
 logger:
   level: info
+
+#deps:
+#  - buf.build/googleapis/googleapis

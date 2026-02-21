@@ -3,20 +3,54 @@ package proto;
 option go_package = "task-manager/proto/generate;proto";
 
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 
 service TaskService {
-  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse) {
+  rpc CreateTask(CreateTaskRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = {
-      post: "/tasks"
+      post: "/tasks/create"
+      body: "*"
+    };
+  }
+
+  rpc UpdateTaskStatus(UpdateTaskStatusRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/tasks/update"
+      body: "*"
+    };
+  }
+
+  rpc ViewTasks(ViewTasksRequest) returns (ViewTasksResponse) {
+    option (google.api.http) = {
+      post: "/tasks/view"
       body: "*"
     };
   }
 }
 
 message CreateTaskRequest {
-  string name = 1;
+  string userId = 1 [json_name = "user_id"];
+  string title = 2 [json_name = "title"];
+  string description = 3 [json_name = "description"];
+  string status = 4 [json_name = "status"];
 }
 
-message CreateTaskResponse {
-  string message = 1;
+message UpdateTaskStatusRequest {
+  string userId = 1 [json_name = "user_id"];
+  TaskStatus taskStatus = 2 [json_name = "task_status"];
+}
+
+enum TaskStatus {
+    PROGRESS = 0;
+    COMPLETED = 1;
+    PENDING = 2;
+    REVIEW = 3;
+}
+
+message ViewTasksRequest {
+  string userId = 1 [json_name = "user_id"];
+}
+
+message ViewTasksResponse {
+  // todo i dont know what must be as response
 }

@@ -16,8 +16,7 @@ type Services struct {
 	Task pb.TaskServiceServer
 }
 
-func RunGrpcServer(cfg *config.Config, grpcAddress string) {
-	taskHandler := handler.NewTaskHandler()
+func RunGrpcServer(cfg *config.Config, grpcAddress string, taskHandler *handler.TaskHandler) {
 	userHandler := handler.NewUserHandler()
 
 	lis, err := net.Listen("tcp", grpcAddress)
